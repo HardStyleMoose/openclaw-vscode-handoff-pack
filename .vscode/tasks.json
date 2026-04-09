@@ -62,9 +62,24 @@
       "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_connectivity_test.ps1"
     },
     {
+      "label": "Setup: connectivity test with secure tunnel (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_connectivity_test.ps1 -RequireGateway -StartTunnelIfNeeded -WriteBridgeStamp"
+    },
+    {
       "label": "Setup: secure .env (Windows)",
       "type": "shell",
       "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_secure_env.ps1"
+    },
+    {
+      "label": "Setup: start secure tunnel (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_gateway_tunnel.ps1 -Action Start"
+    },
+    {
+      "label": "Setup: stop secure tunnel (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_gateway_tunnel.ps1 -Action Stop"
     },
     {
       "label": "Setup: create shortcuts (Windows)",
@@ -115,6 +130,11 @@
       "label": "Verify: setup readiness (WSL)",
       "type": "shell",
       "command": "bash scripts/99_verify_setup.sh"
+    },
+    {
+      "label": "Verify: memory readiness (WSL)",
+      "type": "shell",
+      "command": "openclaw memory status --deep"
     },
     {
       "label": "Release: package bundle (WSL)",

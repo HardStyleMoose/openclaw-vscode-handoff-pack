@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.5 - Local memory search and secure loopback access
+
+- Added automatic local memory-search provisioning for WSL installs:
+  - `scripts/03_install_openclaw.sh`
+  - `scripts/05_harden_openclaw.sh`
+  - `scripts/99_verify_setup.sh`
+- Added a secure Windows localhost tunnel fallback for loopback-only gateway access from mirrored WSL:
+  - `scripts/00_windows_gateway_tunnel.ps1`
+  - `scripts/00_windows_gateway_tunnel_worker.js`
+  - `scripts/00_wsl_socket_stdio_bridge.py`
+  - `scripts/00_windows_connectivity_test.ps1`
+  - `scripts/00_windows_launcher.ps1`
+- Updated docs, tasks, and `.env.example` to cover local memory readiness and secure tunnel control.
+
 ## 0.2.4 - Support path and branding polish
 
 - Added generated branding assets for repository banner and social preview:

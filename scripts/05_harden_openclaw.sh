@@ -6,6 +6,7 @@ CONFIG_FILE="${OPENCLAW_CONFIG:-$HOME/.openclaw/openclaw.json}"
 SECURITY_STAMP="${OPENCLAW_SECURITY_STAMP:-$HOME/.openclaw/.gateway-security-ok}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HARDENING_BATCH_FILE="${HARDENING_BATCH_FILE:-$SCRIPT_DIR/openclaw_hardening.batch.json}"
+LOCAL_MEMORY_SEARCH_ENABLED="${OPENCLAW_ENABLE_LOCAL_MEMORY_SEARCH:-1}"
 
 log() {
 	printf '[INFO] %s\n' "$*"
@@ -13,6 +14,10 @@ log() {
 
 pass() {
 	printf '[PASS] %s\n' "$*"
+}
+
+warn() {
+	printf '[WARN] %s\n' "$*"
 }
 
 fail() {
@@ -34,6 +39,27 @@ ensure_openclaw_path() {
 	done
 
 	return 1
+}
+
+ensure_memory_workspace_dir() {
+	mkdir -p "$HOME/.openclaw/workspace/memory"
+}
+
+enable_local_memory_search() {
+	if [[ "$LOCAL_MEMORY_SEARCH_ENABLED" != "1" ]]; then
+		log "Skipping local memory search enablement (OPENCLAW_ENABLE_LOCAL_MEMORY_SEARCH=${LOCAL_MEMORY_SEARCH_ENABLED})"
+		return 0
+	fi
+
+	log "Configuring local memory search"
+	openclaw config set agents.defaults.memorySearch.provider local
+	ensure_memory_workspace_dir
+
+	if openclaw memory status --deep >/dev/null; then
+		pass "Local memory search is ready"
+	else
+		warn "Local memory search could not be initialized yet. Re-run 'openclaw memory status --deep' after fixing node-llama-cpp."
+	fi
 }
 
 if ! command -v openclaw >/dev/null 2>&1; then
@@ -60,8 +86,10 @@ log "Pinning OpenClaw model"
 openclaw models set "$MODEL_REF"
 openclaw models list
 
+enable_local_memory_search
+
 if [[ -f "$CONFIG_FILE" ]]; then
-	grep -n '"mode"\|"bind"\|"auth"\|"dmScope"' "$CONFIG_FILE" || true
+	grep -n '"mode"\|"bind"\|"auth"\|"dmScope"\|"memorySearch"' "$CONFIG_FILE" || true
 else
 	fail "OpenClaw config not found at $CONFIG_FILE"
 fi

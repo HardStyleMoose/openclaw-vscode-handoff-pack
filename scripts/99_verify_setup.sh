@@ -42,6 +42,7 @@ fi
 check_ollama_api=false
 check_model_present=false
 check_openclaw_cli=false
+check_memory_embeddings=false
 check_security_stamp=false
 check_gateway=false
 check_bridge_stamp=false
@@ -69,6 +70,15 @@ if command -v openclaw >/dev/null 2>&1; then
   fi
 else
   warn "OpenClaw CLI is not available in PATH"
+fi
+
+if [[ "$check_openclaw_cli" == "true" ]]; then
+  if memory_status_json="$(openclaw memory status --deep --json 2>/dev/null)" && printf '%s' "$memory_status_json" | node -e 'let data = ""; process.stdin.on("data", (chunk) => data += chunk); process.stdin.on("end", () => { try { const payload = JSON.parse(data); const entry = Array.isArray(payload) ? payload[0] : payload; process.exit(entry && entry.embeddingProbe && entry.embeddingProbe.ok ? 0 : 1); } catch (error) { process.exit(1); } });'; then
+    check_memory_embeddings=true
+    pass "Memory embeddings are ready"
+  else
+    warn "Memory embeddings are not ready"
+  fi
 fi
 
 if [[ -f "$SECURITY_STAMP" ]]; then
@@ -102,6 +112,7 @@ for check in \
   "$check_ollama_api" \
   "$check_model_present" \
   "$check_openclaw_cli" \
+  "$check_memory_embeddings" \
   "$check_security_stamp" \
   "$check_gateway"; do
   if [[ "$check" != "true" ]]; then
@@ -125,6 +136,7 @@ cat >"$REPORT_PATH" <<EOF
     "ollamaApi": ${check_ollama_api},
     "modelPresent": ${check_model_present},
     "openclawCli": ${check_openclaw_cli},
+    "memoryEmbeddings": ${check_memory_embeddings},
     "securityStamp": ${check_security_stamp},
     "gateway": ${check_gateway},
     "windowsBridgeStamp": ${check_bridge_stamp}

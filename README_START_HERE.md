@@ -13,6 +13,7 @@ Default security posture:
 
 - Run setup from WSL commands only.
 - Keep gateway bind localhost-only.
+- Keep Windows access on `http://127.0.0.1:18789/` by using the Windows secure tunnel helper when mirrored WSL blocks direct localhost access.
 - Require hardening plus security gate checks before gateway start.
 - Treat LAN exposure as explicit opt-in after review.
 
@@ -28,7 +29,7 @@ Use this when your active terminal is PowerShell.
 
 If prompted with `[sudo] password for <user>:` during WSL commands, enter your Ubuntu/WSL password and press Enter.
 
-If Windows localhost bridge checks fail but WSL checks pass, the launcher will continue by default and recommend using VS Code Remote - WSL.
+If Windows localhost bridge checks fail but WSL checks pass, the launcher will try to start a secure Windows localhost tunnel automatically before falling back to VS Code Remote - WSL guidance.
 To enforce strict Windows-side reachability, run:
 
 - `./scripts/00_windows_launcher.ps1 -Yes -StrictWindowsBridge`
@@ -95,6 +96,12 @@ Run after setup to generate a readiness report:
 
 Report output (default): `.security/setup-validation-report.json`
 
+The readiness report now includes local memory embedding readiness.
+
+To inspect memory search directly:
+
+- `openclaw memory status --deep`
+
 ## LAN exposure policy
 
 The default flow blocks non-localhost bind values. If you intentionally choose LAN exposure, review hardening first, then run:
@@ -102,6 +109,16 @@ The default flow blocks non-localhost bind values. If you intentionally choose L
 - `bash scripts/06_start_gateway.sh --allow-non-localhost --yes`
 
 Do this only after validating your network controls.
+
+## Secure Windows tunnel for mirrored WSL
+
+When WSL is in mirrored networking mode, Windows can fail to reach a loopback-only gateway directly. Use the secure tunnel helper instead of switching the gateway to `lan`:
+
+- Start: `./scripts/00_windows_gateway_tunnel.ps1 -Action Start`
+- Status: `./scripts/00_windows_gateway_tunnel.ps1 -Action Status`
+- Stop: `./scripts/00_windows_gateway_tunnel.ps1 -Action Stop`
+
+The tunnel keeps the OpenClaw gateway bound to WSL loopback and republishes it on Windows localhost only.
 
 ## Recovery and support
 

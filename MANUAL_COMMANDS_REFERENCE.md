@@ -76,6 +76,8 @@ bash scripts/05_harden_openclaw.sh
 bash scripts/05b_gateway_security_check.sh
 ```
 
+Phase 5 now also enables local memory embeddings when `OPENCLAW_ENABLE_LOCAL_MEMORY_SEARCH=1` and initializes `~/.openclaw/workspace/memory/`.
+
 ## Start gateway only after hardening
 
 ```bash
@@ -98,6 +100,20 @@ Required gateway check with bridge stamp write:
 
 ```powershell
 ./scripts/00_windows_connectivity_test.ps1 -RequireGateway -WriteBridgeStamp
+```
+
+Required gateway check with secure tunnel fallback for mirrored WSL:
+
+```powershell
+./scripts/00_windows_connectivity_test.ps1 -RequireGateway -StartTunnelIfNeeded -WriteBridgeStamp
+```
+
+Manual secure tunnel control:
+
+```powershell
+./scripts/00_windows_gateway_tunnel.ps1 -Action Start
+./scripts/00_windows_gateway_tunnel.ps1 -Action Status
+./scripts/00_windows_gateway_tunnel.ps1 -Action Stop
 ```
 
 ## Create or secure .env
@@ -166,6 +182,12 @@ Readiness verification report:
 
 ```bash
 bash scripts/99_verify_setup.sh
+```
+
+Direct memory search readiness:
+
+```bash
+openclaw memory status --deep
 ```
 
 ## Package and publish a GitHub release

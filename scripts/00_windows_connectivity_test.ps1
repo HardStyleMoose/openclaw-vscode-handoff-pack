@@ -4,8 +4,10 @@ param(
   [string]$OllamaUrl = "http://127.0.0.1:11434/api/version",
   [string]$GatewayUrl = "http://127.0.0.1:18789/",
   [string]$BridgeStampPath,
+  [string]$TunnelStatePath,
   [int]$TimeoutSeconds = 10,
   [switch]$RequireGateway,
+  [switch]$StartTunnelIfNeeded,
   [switch]$WriteBridgeStamp
 )
 
@@ -19,6 +21,24 @@ function Resolve-RepoPath {
   }
 
   return (Resolve-Path $InputPath).Path
+}
+
+function Resolve-OptionalPath {
+  param(
+    [string]$Path,
+    [string]$RepoRoot,
+    [string]$DefaultRelativePath
+  )
+
+  if ([string]::IsNullOrWhiteSpace($Path)) {
+    return (Join-Path $RepoRoot $DefaultRelativePath)
+  }
+
+  if ([System.IO.Path]::IsPathRooted($Path)) {
+    return $Path
+  }
+
+  return (Join-Path $RepoRoot $Path)
 }
 
 function Import-DotEnv {
@@ -93,6 +113,29 @@ function Write-BridgeHealthStamp {
     Write-Host "[PASS] Bridge health stamp written: $Path"
   } catch {
     Write-Host "[WARN] Failed to write bridge health stamp: $($_.Exception.Message)"
+  }
+}
+
+function Start-GatewayTunnel {
+  param(
+    [Parameter(Mandatory=$true)][string]$RepoRoot,
+    [Parameter(Mandatory=$true)][string]$StatePath,
+    [Parameter(Mandatory=$true)][string]$ResolvedGatewayUrl
+  )
+
+  $tunnelScriptPath = Join-Path $PSScriptRoot "00_windows_gateway_tunnel.ps1"
+  if (-not (Test-Path $tunnelScriptPath)) {
+    Write-Host "[WARN] Secure tunnel helper not found: $tunnelScriptPath"
+    return $false
+  }
+
+  try {
+    $gatewayUri = [System.Uri]$ResolvedGatewayUrl
+    & $tunnelScriptPath -Action Start -RepoPath $RepoRoot -StatePath $StatePath -ListenPort $gatewayUri.Port -WslTargetPort $gatewayUri.Port
+    return ($LASTEXITCODE -eq 0)
+  } catch {
+    Write-Host "[WARN] Failed to start secure tunnel: $($_.Exception.Message)"
+    return $false
   }
 }
 
@@ -238,13 +281,22 @@ if ((-not $PSBoundParameters.ContainsKey('TimeoutSeconds')) -and $envSettings.Co
 if (-not $PSBoundParameters.ContainsKey('BridgeStampPath')) {
   if ($envSettings.ContainsKey('OPENCLAW_WINDOWS_BRIDGE_STAMP')) {
     $BridgeStampPath = $envSettings['OPENCLAW_WINDOWS_BRIDGE_STAMP']
-    if (-not [System.IO.Path]::IsPathRooted($BridgeStampPath)) {
-      $BridgeStampPath = Join-Path $repoRoot $BridgeStampPath
-    }
   } else {
     $BridgeStampPath = Join-Path $repoRoot ".security\windows-bridge-health.json"
   }
 }
+
+$BridgeStampPath = Resolve-OptionalPath -Path $BridgeStampPath -RepoRoot $repoRoot -DefaultRelativePath ".security\windows-bridge-health.json"
+
+if (-not $PSBoundParameters.ContainsKey('TunnelStatePath')) {
+  if ($envSettings.ContainsKey('OPENCLAW_WINDOWS_TUNNEL_STATE')) {
+    $TunnelStatePath = $envSettings['OPENCLAW_WINDOWS_TUNNEL_STATE']
+  } else {
+    $TunnelStatePath = ".security\windows-gateway-tunnel.json"
+  }
+}
+
+$TunnelStatePath = Resolve-OptionalPath -Path $TunnelStatePath -RepoRoot $repoRoot -DefaultRelativePath ".security\windows-gateway-tunnel.json"
 
 Write-Host "[INFO] Windows to WSL localhost bridge check"
 $wslIps = Get-WslIPv4Addresses
@@ -274,7 +326,17 @@ if ($gatewayRequired -and -not $gatewayOk) {
       if ($networkingMode -eq "mirrored") {
         Write-Host "[WARN] Detected networkingMode=mirrored in .wslconfig; localhost bridging can be limited with localhost-only binds."
       }
-      Write-Host "[INFO] Use VS Code Remote - WSL for localhost access, or use non-localhost bind with explicit firewall hardening."
+
+      if ($StartTunnelIfNeeded) {
+        Write-Host "[INFO] Attempting secure localhost tunnel to the WSL loopback gateway"
+        if (Start-GatewayTunnel -RepoRoot $repoRoot -StatePath $TunnelStatePath -ResolvedGatewayUrl $GatewayUrl) {
+          $gatewayOk = Test-UrlCandidates -Urls @($GatewayUrl) -Name "OpenClaw gateway" -Required:$gatewayRequired
+        }
+      }
+
+      if (-not $gatewayOk) {
+        Write-Host "[INFO] Use VS Code Remote - WSL for localhost access, or start the secure Windows tunnel: .\scripts\00_windows_gateway_tunnel.ps1 -Action Start"
+      }
     }
   } catch {
     Write-Host "[WARN] Failed to collect advanced gateway diagnostics: $($_.Exception.Message)"

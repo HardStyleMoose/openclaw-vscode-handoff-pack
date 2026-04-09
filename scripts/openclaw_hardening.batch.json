@@ -17,5 +17,9 @@
   {
     "path": "gateway.controlUi.allowInsecureAuth",
     "value": false
+  },
+  {
+    "path": "gateway.bind",
+    "value": "loopback"
   }
 ]

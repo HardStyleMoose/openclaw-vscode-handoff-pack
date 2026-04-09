@@ -14,6 +14,8 @@ This repository is designed to be publishable and supportable, not just locally 
 - Hardware-aware model recommendation before setup
 - Beginner-safe CPU-first defaults
 - Explicit hardening and gateway security checks
+- Local memory embeddings with readiness verification
+- Secure Windows localhost tunnel fallback for mirrored WSL
 - Windows launcher flow and Remote-WSL flow
 - Validation, release packaging, and GitHub Pages publishing
 
@@ -40,7 +42,9 @@ bash scripts/00_run_full_setup.sh --yes
 ## Core Guarantees
 
 - Localhost-only by default
+- Local memory search is provisioned and verified by the setup flow
 - Security gate required before gateway startup
+- Windows localhost access can stay on loopback-only gateway mode via the secure tunnel helper when direct bridging is unavailable
 - Model recommendation is generated before onboarding
 - Resume support prevents rerunning already-completed safe phases
 - Readiness report can be generated after setup

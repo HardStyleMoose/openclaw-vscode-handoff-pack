@@ -4,7 +4,8 @@ param(
   [switch]$SkipGateway,
   [switch]$SkipDetect,
   [switch]$TestConnectivityOnly,
-  [switch]$StrictWindowsBridge
+  [switch]$StrictWindowsBridge,
+  [switch]$SkipSecureTunnel
 )
 
 $ErrorActionPreference = "Stop"
@@ -95,7 +96,13 @@ try {
 
   if ($TestConnectivityOnly) {
     Write-Host "[INFO] Running Windows connectivity checks only"
-    & (Join-Path $PSScriptRoot "00_windows_connectivity_test.ps1") -RepoPath $repoWindowsPath
+    $connectivityArgs = @{
+      RepoPath = $repoWindowsPath
+    }
+    if (-not $SkipSecureTunnel) {
+      $connectivityArgs.StartTunnelIfNeeded = $true
+    }
+    & (Join-Path $PSScriptRoot "00_windows_connectivity_test.ps1") @connectivityArgs
     exit $LASTEXITCODE
   }
 
@@ -121,7 +128,15 @@ try {
   if ($SkipGateway) {
     & (Join-Path $PSScriptRoot "00_windows_connectivity_test.ps1") -RepoPath $repoWindowsPath
   } else {
-    & (Join-Path $PSScriptRoot "00_windows_connectivity_test.ps1") -RepoPath $repoWindowsPath -RequireGateway -WriteBridgeStamp
+    $connectivityArgs = @{
+      RepoPath = $repoWindowsPath
+      RequireGateway = $true
+      WriteBridgeStamp = $true
+    }
+    if (-not $SkipSecureTunnel) {
+      $connectivityArgs.StartTunnelIfNeeded = $true
+    }
+    & (Join-Path $PSScriptRoot "00_windows_connectivity_test.ps1") @connectivityArgs
   }
   if ($LASTEXITCODE -ne 0) {
     $wslHealthy = Test-WslSideHealth -RepoWslPath $repoWslPath -RequireGateway:(!$SkipGateway)
@@ -131,7 +146,7 @@ try {
       if ($networkingMode -eq "mirrored") {
         Write-Host "[WARN] networkingMode=mirrored detected in .wslconfig; Windows localhost reachability may be restricted for localhost-only WSL binds."
       }
-      Write-Host "[WARN] Use VS Code Remote - WSL, or rerun with -StrictWindowsBridge to enforce Windows reachability."
+      Write-Host "[WARN] Use VS Code Remote - WSL, or rerun without -SkipSecureTunnel so the launcher can establish a secure localhost tunnel automatically."
     } else {
       throw "Windows-side connectivity checks failed"
     }
