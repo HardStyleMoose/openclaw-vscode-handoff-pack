@@ -43,7 +43,7 @@ jobs:
       - name: Secret hygiene guard
         run: |
           set -euo pipefail
-          if grep -RInE "OPENCLAW_GATEWAY_TOKEN=[^[:space:]]+|OPENCLAW_CONTROL_UI_TOKEN=[^[:space:]]+" . --exclude-dir=.git --exclude=.env.example --exclude=.env; then
+          if git grep -nIE "OPENCLAW_GATEWAY_TOKEN=[^[:space:]]+|OPENCLAW_CONTROL_UI_TOKEN=[^[:space:]]+" -- . ':(exclude).env.example' ':(exclude).github/workflows/validate.yml'; then
             echo "Potential secret values found in tracked files."
             exit 1
           fi

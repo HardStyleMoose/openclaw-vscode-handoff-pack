@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 - GitHub publish fix
+
+- Fixed the validation workflow secret scan so it does not match its own workflow definition.
+- Updated the Pages workflow to auto-enable GitHub Pages on first deployment.
+
 ## 0.2.2 - GitHub landing page and Pages site
 
 - Added root repository landing page:

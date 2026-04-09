@@ -53,7 +53,7 @@ bash scripts/00_run_full_setup.sh --yes
 
 This repository includes a GitHub Pages site under `site/` and a deployment workflow at `.github/workflows/pages.yml`.
 
-Once the repo is pushed and GitHub Pages is set to use GitHub Actions, the site publishes automatically from `main`.
+Once the repo is pushed, the Pages workflow can enable GitHub Pages automatically and publish the site from `main`.
 
 The Pages site includes:
 
