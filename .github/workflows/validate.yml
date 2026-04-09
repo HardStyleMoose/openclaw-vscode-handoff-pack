@@ -1,0 +1,61 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-parse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Bash syntax check
+        run: |
+          set -euo pipefail
+          find scripts -type f -name "*.sh" -print0 | xargs -0 -I{} bash -n "{}"
+
+      - name: Shellcheck
+        run: |
+          set -euo pipefail
+          find scripts -type f -name "*.sh" -print0 | xargs -0 shellcheck -x
+
+      - name: PowerShell parse check
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path scripts -Filter *.ps1 -File -Recurse
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors -and $errors.Count -gt 0) {
+              Write-Host "Parse errors in $($file.FullName)"
+              $errors | ForEach-Object { Write-Host $_.Message }
+              exit 1
+            }
+          }
+
+      - name: Secret hygiene guard
+        run: |
+          set -euo pipefail
+          if grep -RInE "OPENCLAW_GATEWAY_TOKEN=[^[:space:]]+|OPENCLAW_CONTROL_UI_TOKEN=[^[:space:]]+" . --exclude-dir=.git --exclude=.env.example --exclude=.env; then
+            echo "Potential secret values found in tracked files."
+            exit 1
+          fi
+
+  model-picker-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Dry-run model picker guard (no prompt)
+        run: bash scripts/00_run_full_setup.sh --dry-run-prompt --yes --no-model-prompt --restart --skip-detect
+
+      - name: Dry-run model picker guard (advanced option)
+        run: bash scripts/98_smoke_model_picker_advanced.sh

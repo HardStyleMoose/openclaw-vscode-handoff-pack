@@ -1,0 +1,21 @@
+[
+  {
+    "path": "agents.defaults.sandbox.mode",
+    "value": "all"
+  },
+  {
+    "path": "tools.deny",
+    "value": [
+      "group:web",
+      "browser"
+    ]
+  },
+  {
+    "path": "tools.web.search.enabled",
+    "value": false
+  },
+  {
+    "path": "gateway.controlUi.allowInsecureAuth",
+    "value": false
+  }
+]

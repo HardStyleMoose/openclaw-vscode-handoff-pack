@@ -1,0 +1,135 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: full auto (WSL)",
+      "type": "shell",
+      "command": "bash scripts/00_run_full_setup.sh --yes"
+    },
+    {
+      "label": "Setup: full guided (WSL)",
+      "type": "shell",
+      "command": "bash scripts/00_run_full_setup.sh"
+    },
+    {
+      "label": "Setup: model picker dry run (WSL)",
+      "type": "shell",
+      "command": "bash scripts/00_run_full_setup.sh --dry-run-prompt --restart"
+    },
+    {
+      "label": "Setup: model picker dry run no prompt (WSL)",
+      "type": "shell",
+      "command": "bash scripts/00_run_full_setup.sh --dry-run-prompt --yes --no-model-prompt --restart"
+    },
+    {
+      "label": "Setup: model picker dry run advanced (WSL)",
+      "type": "shell",
+      "command": "bash scripts/98_smoke_model_picker_advanced.sh"
+    },
+    {
+      "label": "Setup: preflight (WSL)",
+      "type": "shell",
+      "command": "bash scripts/00_preflight_check.sh"
+    },
+    {
+      "label": "Setup: detect hardware (WSL)",
+      "type": "shell",
+      "command": "bash scripts/00_detect_hardware.sh --write-env"
+    },
+    {
+      "label": "Setup: detect hardware (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_detect_hardware.ps1 -WriteEnv"
+    },
+    {
+      "label": "Setup: launcher full auto (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_launcher.ps1 -Yes"
+    },
+    {
+      "label": "Setup: launcher guided (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_launcher.ps1"
+    },
+    {
+      "label": "Setup: launcher strict bridge (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_launcher.ps1 -Yes -StrictWindowsBridge"
+    },
+    {
+      "label": "Setup: connectivity test (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_windows_connectivity_test.ps1"
+    },
+    {
+      "label": "Setup: secure .env (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_secure_env.ps1"
+    },
+    {
+      "label": "Setup: create shortcuts (Windows)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\00_create_windows_shortcuts.ps1"
+    },
+    {
+      "label": "Phase 1: force Ollama CPU",
+      "type": "shell",
+      "command": "bash scripts/01_force_ollama_cpu.sh"
+    },
+    {
+      "label": "Phase 2: check Ollama health",
+      "type": "shell",
+      "command": "bash scripts/02_check_ollama_health.sh"
+    },
+    {
+      "label": "Phase 3: install OpenClaw",
+      "type": "shell",
+      "command": "bash scripts/03_install_openclaw.sh"
+    },
+    {
+      "label": "Phase 4: onboard OpenClaw",
+      "type": "shell",
+      "command": "bash scripts/04_onboard_openclaw_gemma4.sh"
+    },
+    {
+      "label": "Phase 5: harden OpenClaw",
+      "type": "shell",
+      "command": "bash scripts/05_harden_openclaw.sh"
+    },
+    {
+      "label": "Phase 5b: gateway security gate",
+      "type": "shell",
+      "command": "bash scripts/05b_gateway_security_check.sh"
+    },
+    {
+      "label": "Phase 6: start gateway",
+      "type": "shell",
+      "command": "bash scripts/06_start_gateway.sh --yes"
+    },
+    {
+      "label": "Rollback: reset OpenClaw/Ollama",
+      "type": "shell",
+      "command": "bash scripts/99_rollback.sh"
+    },
+    {
+      "label": "Verify: setup readiness (WSL)",
+      "type": "shell",
+      "command": "bash scripts/99_verify_setup.sh"
+    },
+    {
+      "label": "Release: package bundle (WSL)",
+      "type": "shell",
+      "command": "bash scripts/97_package_release.sh"
+    },
+    {
+      "label": "Ollama: status",
+      "type": "shell",
+      "command": "sudo systemctl status ollama --no-pager"
+    },
+    {
+      "label": "Ollama: tail logs",
+      "type": "shell",
+      "command": "journalctl -u ollama -f"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "strategy": "cpu-first-default",
+  "rules": [
+    {
+      "tier": "low-memory",
+      "maxRamMb": 6144,
+      "recommendedModel": "gemma2:2b",
+      "advancedModel": "gemma4:e4b",
+      "minimumDiskMb": 12288,
+      "notes": "Use compact model for constrained systems."
+    },
+    {
+      "tier": "balanced",
+      "minRamMb": 6145,
+      "maxRamMb": 16384,
+      "recommendedModel": "gemma4:e4b",
+      "advancedModel": "qwen2.5:3b",
+      "minimumDiskMb": 16384,
+      "notes": "Balanced default for most CPU-first WSL machines."
+    },
+    {
+      "tier": "high-memory",
+      "minRamMb": 16385,
+      "recommendedModel": "gemma4:e4b",
+      "advancedModel": "qwen2.5:7b",
+      "minimumDiskMb": 20480,
+      "notes": "Use the safe default by default; advanced model is optional."
+    }
+  ],
+  "gpuHint": {
+    "vendorDetected": "nvidia|amd|intel|none",
+    "advancedModelWhenGpuAndHighRam": "qwen2.5:14b"
+  }
+}

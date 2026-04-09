@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw VS Code Handoff Pack</title>
+  <meta name="description" content="Secure, adaptive OpenClaw + Ollama setup for Windows 11 and WSL2 Ubuntu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html">OpenClaw Handoff Pack</a>
+      <nav class="nav">
+        <a href="./guide/index.html">Guide</a>
+        <a href="#paths">Paths</a>
+        <a href="#security">Security</a>
+        <a href="#release">Release</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Windows 11 + WSL2 Ubuntu</p>
+          <h1>Public-facing setup pack for OpenClaw and Ollama, not a fragile local script pile.</h1>
+          <p class="lead">
+            This project gives you a guided installer, hardware-aware model recommendation, resumable phases,
+            gated security checks, release packaging, and GitHub automation in one supportable repo.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="./guide/index.html">Open the setup guide</a>
+            <a class="button button-secondary" href="#paths">Compare run paths</a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="metric-card">
+            <span class="metric-label">Default posture</span>
+            <strong>Localhost-first</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Recommendation flow</span>
+            <strong>Detect hardware before onboarding</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Release state</span>
+            <strong>Pages + release workflows included</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel grid-section">
+        <div>
+          <p class="eyebrow">Why this repo exists</p>
+          <h2>One clear path for beginners, enough control for maintainers.</h2>
+        </div>
+        <div class="card-grid three-up">
+          <article class="info-card">
+            <h3>Adaptive from the first phase</h3>
+            <p>Machine specs are detected before setup so the model recommendation is based on RAM, disk, CPU, and GPU signals.</p>
+          </article>
+          <article class="info-card">
+            <h3>Security stays ahead of convenience</h3>
+            <p>Hardening and a gateway security gate must pass before the UI is exposed, and localhost-only remains the default.</p>
+          </article>
+          <article class="info-card">
+            <h3>Publishable as a real project</h3>
+            <p>Release packaging, checksum output, GitHub Actions validation, and Pages deployment are already wired in.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="paths" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Run paths</p>
+          <h2>Choose the entry point that matches how you work.</h2>
+        </div>
+        <div class="card-grid two-up">
+          <article class="path-card accent-cyan">
+            <h3>Windows-first launcher</h3>
+            <p>Best for people starting in PowerShell and wanting one command that handles WSL handoff cleanly.</p>
+            <pre><code>./scripts/00_windows_launcher.ps1 -Yes</code></pre>
+            <ul class="tight-list">
+              <li>Runs hardware detection first</li>
+              <li>Checks Windows-to-WSL bridge behavior</li>
+              <li>Keeps strict bridge mode optional</li>
+            </ul>
+          </article>
+          <article class="path-card accent-amber">
+            <h3>Remote-WSL direct</h3>
+            <p>Best for developers already living inside the Linux side and wanting the shortest path to completion.</p>
+            <pre><code>bash scripts/00_run_full_setup.sh --yes</code></pre>
+            <ul class="tight-list">
+              <li>Supports guided and non-interactive modes</li>
+              <li>Resumes from saved state automatically</li>
+              <li>Includes dry-run prompt testing modes</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="security" class="panel strip-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Security model</p>
+          <h2>The gateway is not allowed to outrun the hardening work.</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-step">
+            <span>01</span>
+            <div>
+              <h3>Preflight</h3>
+              <p>Validate WSL, systemd, sudo readiness, and environment assumptions.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span>02</span>
+            <div>
+              <h3>Harden</h3>
+              <p>Repair OpenClaw state, generate tokens, and run audit plus fix commands.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span>03</span>
+            <div>
+              <h3>Gate</h3>
+              <p>Explicit security gate checks run before startup and block the gateway if they fail.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span>04</span>
+            <div>
+              <h3>Expose locally</h3>
+              <p>Only after the gate passes does the setup allow localhost access to the UI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="release" class="panel grid-section">
+        <div>
+          <p class="eyebrow">Release track</p>
+          <h2>Already wired for GitHub Releases and Pages.</h2>
+        </div>
+        <div class="card-grid three-up">
+          <article class="info-card">
+            <h3>Validate</h3>
+            <p>PR and push workflows run syntax checks plus dry-run model-picker guards.</p>
+          </article>
+          <article class="info-card">
+            <h3>Package</h3>
+            <p><code>scripts/97_package_release.sh</code> emits tar.gz, zip when available, and checksum manifests.</p>
+          </article>
+          <article class="info-card">
+            <h3>Publish</h3>
+            <p>Tag pushes like <code>v0.2.1</code> build release artifacts and publish them through GitHub Actions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel callout">
+        <div>
+          <p class="eyebrow">Next step</p>
+          <h2>Push the repo, enable Pages, and use the guide as the public front door.</h2>
+        </div>
+        <a class="button button-primary" href="./guide/index.html">Read the guide</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

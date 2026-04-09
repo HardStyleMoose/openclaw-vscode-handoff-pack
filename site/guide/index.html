@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Handoff Pack Guide</title>
+  <meta name="description" content="Setup, verification, recovery, and release guide for the OpenClaw VS Code Handoff Pack.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../index.html">OpenClaw Handoff Pack</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="#quickstart">Quick start</a>
+        <a href="#verify">Verify</a>
+        <a href="#release">Release</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero panel compact-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Guide</p>
+          <h1>From first launch to public GitHub release.</h1>
+          <p class="lead">Use this when you want the entire path in one place: setup, recovery, validation, packaging, and Pages deployment.</p>
+        </div>
+      </section>
+
+      <section id="quickstart" class="panel article-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Quick start</p>
+          <h2>Choose one supported entry point.</h2>
+        </div>
+
+        <h3>Windows-first</h3>
+        <pre><code>./scripts/00_windows_launcher.ps1 -Yes</code></pre>
+        <p>Use this if you start in PowerShell and want the handoff into WSL handled for you.</p>
+
+        <h3>Remote-WSL direct</h3>
+        <pre><code>bash scripts/00_run_full_setup.sh --yes</code></pre>
+        <p>Use this if you are already in VS Code Remote - WSL and want the shortest supported path.</p>
+
+        <h3>Guided model selection only</h3>
+        <pre><code>bash scripts/00_run_full_setup.sh --dry-run-prompt --restart</code></pre>
+        <p>This is useful for testing the recommendation and prompt experience without triggering preflight, hardening, or gateway startup.</p>
+      </section>
+
+      <section class="panel article-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Setup phases</p>
+          <h2>The flow is ordered to keep failures visible and exposure controlled.</h2>
+        </div>
+        <ol class="step-list">
+          <li>Detect hardware and write the recommendation artifact.</li>
+          <li>Run preflight checks for WSL, systemd, sudo, and baseline readiness.</li>
+          <li>Force CPU-first runtime defaults for beginner safety.</li>
+          <li>Verify Ollama health and pull the selected model if needed.</li>
+          <li>Install and onboard OpenClaw.</li>
+          <li>Harden OpenClaw and run the gateway security gate.</li>
+          <li>Start the gateway only after the gate passes.</li>
+        </ol>
+      </section>
+
+      <section id="verify" class="panel article-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Verification</p>
+          <h2>Check the setup without guessing.</h2>
+        </div>
+        <pre><code>bash scripts/99_verify_setup.sh</code></pre>
+        <p>The report is written to <code>.security/setup-validation-report.json</code> by default.</p>
+
+        <h3>CI-safe smoke commands</h3>
+        <pre><code>bash scripts/00_run_full_setup.sh --dry-run-prompt --yes --no-model-prompt --restart --skip-detect
+bash scripts/98_smoke_model_picker_advanced.sh</code></pre>
+      </section>
+
+      <section class="panel article-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Recovery</p>
+          <h2>Interrupted setup does not mean start from zero.</h2>
+        </div>
+        <pre><code>bash scripts/00_run_full_setup.sh --yes
+bash scripts/00_run_full_setup.sh --restart --yes
+bash scripts/99_rollback.sh</code></pre>
+        <p>Resume uses state stored under <code>.security/setup-state/</code>. Restart resets the phase index but keeps the repo structure intact.</p>
+      </section>
+
+      <section id="release" class="panel article-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Release</p>
+          <h2>Package locally, then publish by tag.</h2>
+        </div>
+        <pre><code>bash scripts/97_package_release.sh --version v0.2.1 --require-zip --install-zip-if-missing</code></pre>
+        <p>That command produces a versioned release directory, a tarball, a zip when available, and a checksum manifest in <code>dist/</code>.</p>
+
+        <pre><code>git tag v0.2.1
+git push origin v0.2.1</code></pre>
+        <p>The release workflow validates, packages, uploads, and creates the GitHub Release automatically.</p>
+      </section>
+
+      <section class="panel article-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Pages deployment</p>
+          <h2>Your public project front door is already included.</h2>
+        </div>
+        <p>The repository contains a Pages workflow that deploys the <code>site/</code> directory. After the repo exists on GitHub:</p>
+        <ol class="step-list">
+          <li>Push the repository to GitHub.</li>
+          <li>Open repository settings and confirm GitHub Pages is set to use GitHub Actions.</li>
+          <li>Push to <code>main</code> or <code>master</code> and let the Pages workflow deploy.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
