@@ -1,0 +1,100 @@
+name: Bug report
+description: Report a reproducible problem in setup, validation, bridge behavior, packaging, or docs.
+title: "[bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        Before filing, please try the relevant guide steps:
+        - `bash scripts/99_verify_setup.sh`
+        - `bash scripts/00_run_full_setup.sh --yes` for resume
+        - `QUICK_TROUBLESHOOT.md`
+  - type: dropdown
+    id: run_path
+    attributes:
+      label: Run path
+      description: Which supported path were you using when the bug happened?
+      options:
+        - Windows-first launcher
+        - Remote-WSL direct
+        - Model picker dry run
+        - Release packaging / GitHub workflow
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: Affected area
+      options:
+        - Hardware detection
+        - Preflight
+        - Ollama health
+        - OpenClaw install or onboarding
+        - Hardening or security gate
+        - Gateway startup
+        - Windows bridge or connectivity
+        - GitHub Pages or release automation
+        - Docs or guide content
+    validations:
+      required: true
+  - type: input
+    id: model_id
+    attributes:
+      label: Selected model
+      description: Example `gemma4:e4b` or `qwen2.5:14b`
+      placeholder: gemma4:e4b
+  - type: textarea
+    id: summary
+    attributes:
+      label: What went wrong?
+      description: Give the shortest useful summary of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command or UI path.
+      placeholder: |
+        1. Run ...
+        2. Choose ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior or error output
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Include Windows version, WSL distro, CPU/GPU summary, and anything unusual about networking mode.
+      placeholder: Windows 11, WSL2 Ubuntu 24.04, 16 cores, NVIDIA 8 GB, mirrored networking
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed secrets, tokens, and local-only paths from logs.
+          required: true
+        - label: I ran the relevant guide or troubleshooting steps first.
+          required: true
+        - label: I can reproduce this issue on the current main branch or latest release.
+          required: true

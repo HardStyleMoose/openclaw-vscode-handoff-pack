@@ -1,0 +1,58 @@
+name: Feature request
+description: Propose a concrete enhancement for setup flow, release automation, docs, or support experience.
+title: "[feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when you already have a concrete proposal.
+
+        If you are still exploring the idea or want community feedback first, use the Ideas discussion category instead.
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Proposal type
+      options:
+        - Setup UX improvement
+        - Model recommendation improvement
+        - Windows or WSL integration
+        - Security or hardening improvement
+        - Docs or guide improvement
+        - Release, CI, or GitHub workflow improvement
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the user or maintainer pain point.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Be concrete about the change you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include why those alternatives are weaker.
+  - type: textarea
+    id: support_boundary
+    attributes:
+      label: Support and maintenance impact
+      description: Explain whether this broadens the support surface, changes defaults, or adds platform risk.
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked whether this is better suited for Discussions > Ideas first.
+          required: true
+        - label: I understand secure defaults and localhost-first behavior should not be weakened casually.
+          required: true

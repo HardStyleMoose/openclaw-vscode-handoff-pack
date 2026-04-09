@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.4 - Support path and branding polish
+
+- Added generated branding assets for repository banner and social preview:
+  - `site/assets/repo-banner.png`
+  - `site/assets/social-preview.png`
+  - `scripts/96_generate_branding_assets.ps1`
+- Added GitHub issue forms and issue contact routing:
+  - `.github/ISSUE_TEMPLATE/bug_report.yml`
+  - `.github/ISSUE_TEMPLATE/feature_request.yml`
+  - `.github/ISSUE_TEMPLATE/config.yml`
+- Added `SUPPORT.md` and wired support routing into the repository and guide.
+- Enabled GitHub Discussions to provide structured categories for Q&A, Ideas, General, and Announcements.
+- Updated the Pages site with Open Graph/Twitter metadata and support-path content.
+
 ## 0.2.3 - GitHub publish fix
 
 - Fixed the validation workflow secret scan so it does not match its own workflow definition.

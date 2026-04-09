@@ -1,5 +1,11 @@
 # OpenClaw VS Code Handoff Pack
 
+![OpenClaw VS Code Handoff Pack banner](site/assets/repo-banner.png)
+
+[![Validate](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/validate.yml/badge.svg)](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/validate.yml)
+[![Release](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/release.yml/badge.svg)](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/release.yml)
+[![Pages](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/pages.yml/badge.svg)](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/pages.yml)
+
 Secure, adaptive, Windows-first setup for running OpenClaw with Ollama on Windows 11 + WSL2 Ubuntu.
 
 This repository is designed to be publishable and supportable, not just locally functional. It gives you:
@@ -43,6 +49,7 @@ bash scripts/00_run_full_setup.sh --yes
 
 - Repository quick start: [README_START_HERE.md](README_START_HERE.md)
 - Manual commands: [MANUAL_COMMANDS_REFERENCE.md](MANUAL_COMMANDS_REFERENCE.md)
+- Support channels: [SUPPORT.md](SUPPORT.md)
 - Troubleshooting: [QUICK_TROUBLESHOOT.md](QUICK_TROUBLESHOOT.md)
 - Support matrix: [docs/PLATFORMS.md](docs/PLATFORMS.md)
 - Security posture: [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md)
@@ -59,7 +66,21 @@ The Pages site includes:
 
 - A polished landing page
 - A setup guide
+- Support routing and release guidance
 - Support, security, and release guidance
+
+## Support Path
+
+Use the right channel for the right kind of input:
+
+- Discussions > Q&A: setup and troubleshooting help
+- Discussions > Ideas: early feature exploration
+- Issues > Bug report: reproducible defects
+- Issues > Feature request: concrete proposals with clear scope
+
+GitHub Discussions:
+
+- [openclaw-vscode-handoff-pack Discussions](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/discussions)
 
 ## Release Flow
 
@@ -85,16 +106,7 @@ git push origin v0.2.1
 
 ## What Still Requires Your GitHub Account
 
-This workspace is ready to publish, but remote GitHub creation cannot be completed from here because GitHub CLI is not authenticated on this machine.
-
-When you are ready:
-
-```bash
-gh auth login
-gh repo create openclaw-vscode-handoff-pack --public --source=. --remote=origin --push
-```
-
-Then enable GitHub Pages to use GitHub Actions in repository settings if it is not already enabled.
+This workspace is now live on GitHub and GitHub Pages.
 
 ## Project Status
 
