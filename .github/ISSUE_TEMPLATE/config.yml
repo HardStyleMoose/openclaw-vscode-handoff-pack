@@ -1,14 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: Q&A and setup help
-    url: https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/discussions/categories/q-a
+    url: https://github.com/HardStyleMoose/terminalsick-openclaw/discussions/categories/q-a
     about: Ask troubleshooting questions, setup questions, and validation questions in Discussions > Q&A.
   - name: Ideas and early feedback
-    url: https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/discussions/categories/ideas
+    url: https://github.com/HardStyleMoose/terminalsick-openclaw/discussions/categories/ideas
     about: Float early ideas here before opening a concrete feature request.
   - name: General discussion
-    url: https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/discussions/categories/general
+    url: https://github.com/HardStyleMoose/terminalsick-openclaw/discussions/categories/general
     about: Use this for broader discussion, showcase posts, and usage talk.
   - name: Security policy
-    url: https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/security/policy
+    url: https://github.com/HardStyleMoose/terminalsick-openclaw/security/policy
     about: Review the security reporting guidance before disclosing vulnerabilities.

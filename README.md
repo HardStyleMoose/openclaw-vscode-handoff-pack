@@ -1,10 +1,10 @@
-# OpenClaw VS Code Handoff Pack
+# TerminalSick OpenClaw
 
-![OpenClaw VS Code Handoff Pack banner](site/assets/repo-banner.png)
+![TerminalSick OpenClaw banner](site/assets/repo-banner.png)
 
-[![Validate](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/validate.yml/badge.svg)](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/validate.yml)
-[![Release](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/release.yml/badge.svg)](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/release.yml)
-[![Pages](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/pages.yml/badge.svg)](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/actions/workflows/pages.yml)
+[![Validate](https://github.com/HardStyleMoose/terminalsick-openclaw/actions/workflows/validate.yml/badge.svg)](https://github.com/HardStyleMoose/terminalsick-openclaw/actions/workflows/validate.yml)
+[![Release](https://github.com/HardStyleMoose/terminalsick-openclaw/actions/workflows/release.yml/badge.svg)](https://github.com/HardStyleMoose/terminalsick-openclaw/actions/workflows/release.yml)
+[![Pages](https://github.com/HardStyleMoose/terminalsick-openclaw/actions/workflows/pages.yml/badge.svg)](https://github.com/HardStyleMoose/terminalsick-openclaw/actions/workflows/pages.yml)
 
 Secure, adaptive, Windows-first setup for running OpenClaw with Ollama on Windows 11 + WSL2 Ubuntu.
 
@@ -84,7 +84,7 @@ Use the right channel for the right kind of input:
 
 GitHub Discussions:
 
-- [openclaw-vscode-handoff-pack Discussions](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/discussions)
+- [TerminalSick OpenClaw Discussions](https://github.com/HardStyleMoose/terminalsick-openclaw/discussions)
 
 ## Release Flow
 

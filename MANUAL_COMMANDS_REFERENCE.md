@@ -200,9 +200,9 @@ bash scripts/97_package_release.sh --version v0.2.1 --require-zip --install-zip-
 
 The script writes:
 
-- `dist/openclaw-vscode-handoff-pack-<version>.zip`
-- `dist/openclaw-vscode-handoff-pack-<version>.tar.gz`
-- `dist/openclaw-vscode-handoff-pack-<version>-checksums.txt`
+- `dist/terminalsick-openclaw-<version>.zip`
+- `dist/terminalsick-openclaw-<version>.tar.gz`
+- `dist/terminalsick-openclaw-<version>-checksums.txt`
 
 Publish via GitHub Actions:
 

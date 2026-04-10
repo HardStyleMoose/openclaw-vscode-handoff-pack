@@ -13,7 +13,7 @@ This project supports a structured path for help, bugs, ideas, and security conc
 
 Repository discussions:
 
-- [openclaw-vscode-handoff-pack Discussions](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/discussions)
+- [TerminalSick OpenClaw Discussions](https://github.com/HardStyleMoose/terminalsick-openclaw/discussions)
 
 ## When to open an issue
 
@@ -31,7 +31,7 @@ Do not post secrets, tokens, or local-only artifacts in issues or discussions.
 For security-sensitive concerns, review:
 
 - `SECURITY.md`
-- [GitHub security policy](https://github.com/HardStyleMoose/openclaw-vscode-handoff-pack/security/policy)
+- [GitHub security policy](https://github.com/HardStyleMoose/terminalsick-openclaw/security/policy)
 
 ## Self-service first
 

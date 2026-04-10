@@ -74,7 +74,7 @@ if [[ -z "$VERSION" ]]; then
 fi
 
 VERSION_SAFE="$(printf '%s' "$VERSION" | tr '/\\: ' '----')"
-PKG_BASENAME="openclaw-vscode-handoff-pack-${VERSION_SAFE}"
+PKG_BASENAME="terminalsick-openclaw-${VERSION_SAFE}"
 STAGE_DIR="$OUT_DIR/$PKG_BASENAME"
 TAR_FILE="$OUT_DIR/${PKG_BASENAME}.tar.gz"
 ZIP_FILE="$OUT_DIR/${PKG_BASENAME}.zip"

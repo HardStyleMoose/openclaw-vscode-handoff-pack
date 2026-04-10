@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.6 - TerminalSick OpenClaw rebrand
+
+- Renamed the public project brand to `TerminalSick OpenClaw`.
+- Updated GitHub, Pages, Discussions, and security-policy links for the new repository slug.
+- Updated packaging so release artifacts now use the `terminalsick-openclaw-<version>` basename.
+- Regenerated the repository banner and social preview assets for the new brand.
+
 ## 0.2.5 - Local memory search and secure loopback access
 
 - Added automatic local memory-search provisioning for WSL installs:

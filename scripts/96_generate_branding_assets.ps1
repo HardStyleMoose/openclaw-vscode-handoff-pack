@@ -203,8 +203,8 @@ function New-BrandImage {
 $repoBannerPath = Join-Path $OutputDir 'repo-banner.png'
 $socialPreviewPath = Join-Path $OutputDir 'social-preview.png'
 
-New-BrandImage -Path $repoBannerPath -Width 1600 -Height 620 -TitleSize 66 -SubtitleSize 26 -BadgeSize 18 -PillSize 15 -Eyebrow 'WINDOWS 11 + WSL2 UBUNTU' -Title "OpenClaw VS Code`nHandoff Pack" -Subtitle 'Secure, adaptive OpenClaw + Ollama setup with guided phases, hardening gates, release packaging, and GitHub Pages automation.' -Badges @('Localhost-first', 'Hardware-aware', 'Release-ready')
+New-BrandImage -Path $repoBannerPath -Width 1600 -Height 620 -TitleSize 72 -SubtitleSize 26 -BadgeSize 18 -PillSize 15 -Eyebrow 'WINDOWS 11 + WSL2 UBUNTU' -Title "TerminalSick`nOpenClaw" -Subtitle 'Secure, adaptive OpenClaw + Ollama setup with guided phases, hardening gates, release packaging, and GitHub Pages automation.' -Badges @('Localhost-first', 'Hardware-aware', 'Release-ready')
 
-New-BrandImage -Path $socialPreviewPath -Width 1280 -Height 640 -TitleSize 58 -SubtitleSize 24 -BadgeSize 16 -PillSize 14 -Eyebrow 'LOCAL AI SETUP + RELEASE FLOW' -Title "OpenClaw + Ollama`non Windows and WSL2" -Subtitle 'Public-facing setup pack with model recommendation, resumable install flow, validation, and GitHub-ready automation.' -Badges @('Guided setup', 'Security gate', 'Pages + releases')
+New-BrandImage -Path $socialPreviewPath -Width 1280 -Height 640 -TitleSize 60 -SubtitleSize 24 -BadgeSize 16 -PillSize 14 -Eyebrow 'LOCAL AI SETUP + RELEASE FLOW' -Title "TerminalSick OpenClaw`non Windows and WSL2" -Subtitle 'Public-facing setup pack with model recommendation, resumable install flow, validation, and GitHub-ready automation.' -Badges @('Guided setup', 'Security gate', 'Pages + releases')
 
 Write-Host "Created branding assets:`n- $repoBannerPath`n- $socialPreviewPath"
